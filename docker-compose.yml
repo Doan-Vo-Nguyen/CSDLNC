@@ -1,0 +1,29 @@
+services:
+  neo4j:
+    image: neo4j:5.23
+    environment:
+      - NEO4J_AUTH=neo4j/Vonguyen123@
+      - NEO4J_PLUGINS=["graph-data-science","apoc"]
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j-data:/data
+
+  api:
+    build: ./backend
+    environment:
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USER=neo4j
+      - NEO4J_PASS=Vonguyen123@
+      - API_PORT=5000
+      - CORS_ORIGINS=http://localhost:3000
+    ports:
+      - "5000:5000"
+    depends_on:
+      - neo4j
+
+volumes:
+  neo4j-data:
+
+
